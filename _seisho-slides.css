@@ -1,33 +1,76 @@
-/* Doa の色 (corp の --doa-primary-text #02659a・--doa-fg #232831) に合わせたスライドのデザイン */
+/*
+ * スライドの見た目。denpa の見た目の決まり (danything/denpa の docs/design.md) に合わせる。
+ * 塗らない。囲みすぎない。浮かせすぎない。でも、ちゃんと伝わる。
+ * - 強弱は色ではなく、字の大きさ・太さと控えた字の順位で付ける
+ * - 主の色 (azure) は線と淡い光だけに使い、字や面を塗らない
+ * - 表紙と終わりは「見せる画面」なので、主の色の淡い光を地に敷いてよい
+ */
 .quarkdown-slides {
-  --doa-blue: #02659a;
+  --doa-bg: #fff;
   --doa-fg: #232831;
+  --doa-muted: #555e70; /* 白の上で 4.5:1 以上 */
+  --doa-line: #dfe3eb;
+  --doa-primary: #0172ad; /* azure-550 */
+  --doa-glow: color-mix(in srgb, var(--doa-primary) 12%, transparent);
+  --qd-background-color: var(--doa-bg);
   --qd-main-color: var(--doa-fg);
-  --qd-link-color: var(--doa-blue);
-  --qd-primary-color: var(--doa-blue);
-  --qd-color-on-primary: #fff;
+  --qd-heading-color: var(--doa-fg);
+  --qd-link-color: var(--doa-primary);
+  --qd-primary-color: var(--doa-line);
+  --qd-color-on-primary: var(--doa-fg);
 }
 
-/* 見出しの黒い帯をやめ、白地に青の線で区切る */
+/* 見出しは塗らず、帯も線も付けない。大きさと太さだけで本文より強くする */
+.quarkdown-slides.quarkdown-slides.quarkdown-slides h1,
 .quarkdown-slides.quarkdown-slides.quarkdown-slides h2 {
   background: none;
-  color: var(--doa-blue);
-  border-bottom: 4px solid var(--doa-blue);
+  color: var(--doa-fg);
+  font-weight: bold;
+  border: none;
+  box-shadow: none;
+  text-wrap: balance;
+}
+.quarkdown-slides :is(section, .pdf-page):has(h1) {
+  background: none;
 }
 
-/* 表紙と終わりの h1 は青の帯 */
-.quarkdown-slides.quarkdown-slides.quarkdown-slides h1 {
-  background: var(--doa-blue);
-  color: #fff;
+/* 表紙と終わり (h1 のスライド) は見せる画面。主の色の淡い光を中身の裏に敷く。ぼかさず、動かさない */
+.quarkdown-slides .slides > section:has(> h1) {
+  background: radial-gradient(closest-side, var(--doa-glow), transparent) center / 100% 100% no-repeat;
+}
+.quarkdown-slides .slides > section:has(> h1) p {
+  color: var(--doa-muted);
 }
 
-/* 強調は青 */
+/* 強調は色を変えず太字だけ (主の色の太字は「選んでいる」の印なので使わない) */
 .quarkdown-slides strong {
-  color: var(--doa-blue);
+  color: inherit;
 }
 
-/* 表の見出しと合計行 */
+/* 本文は文節で折り返す */
+.quarkdown-slides {
+  word-break: auto-phrase;
+  line-break: strict;
+}
+.quarkdown-slides :is(p, li) {
+  text-wrap: pretty;
+}
+
+/* 箇条書きの印と、→ で始まるまとめは控えた字 */
+.quarkdown-slides li::marker {
+  color: var(--doa-muted);
+}
+
+/* 表は囲まない。行の間に薄い線だけ、見出しは控えた字 */
+.quarkdown-slides table,
+.quarkdown-slides :is(th, td) {
+  border: none;
+}
+.quarkdown-slides tr + tr :is(th, td),
+.quarkdown-slides tbody tr :is(th, td) {
+  border-top: 1px solid var(--doa-line);
+}
 .quarkdown-slides th {
-  border-bottom: 2px solid var(--doa-blue);
+  color: var(--doa-muted);
+  font-weight: normal;
 }
-
