@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="100%" role="img" aria-label="基準の 3 つの層。道路運送車両法は大まかなことだけ、国の通達が貨物を定義し、NALTEC の審査事務規程が実際の判定のしかたを決める。検査はいちばん下の層で判定する" font-family="inherit" font-size="24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="100%" role="img" aria-label="基準の 3 つの層。道路運送車両法は大まかなことだけ、国の通達が貨物の要件を決め、NALTEC の審査事務規程が座席を倒して固定する扱いや 50 kg 単位の積載量のような判定のしかたを決める" font-family="inherit" font-size="24">
   <g class="fig-step" style="--i:0">
     <rect x="230" y="6" width="300" height="68" rx="10" fill="#eff1f4"/>
     <text x="380" y="49" text-anchor="middle" font-weight="bold" fill="#232831">道路運送車両法</text>
@@ -7,12 +7,13 @@
   <g class="fig-step" style="--i:1">
     <rect x="140" y="94" width="480" height="68" rx="10" fill="#eff1f4"/>
     <text x="380" y="137" text-anchor="middle" font-weight="bold" fill="#232831">国の通達</text>
-    <text x="640" y="137" fill="#555e70" font-size="20">「貨物」の定義</text>
+    <text x="640" y="137" fill="#555e70" font-size="20">貨物の要件</text>
   </g>
   <g class="fig-step" style="--i:2">
     <rect x="40" y="182" width="680" height="68" rx="10" fill="#eff1f4"/>
     <path d="M40 194 L40 238" stroke="#0172ad" stroke-width="5" stroke-linecap="round"/>
     <text x="380" y="225" text-anchor="middle" font-weight="bold" fill="#232831">NALTEC の審査事務規程</text>
-    <text x="740" y="225" fill="#0172ad" font-size="20" font-weight="bold">検査はここ</text>
+    <text x="740" y="212" fill="#555e70" font-size="20">判定のしかた</text>
+    <text x="740" y="238" fill="#232831" font-size="20" font-weight="bold">検査はここ</text>
   </g>
 </svg>

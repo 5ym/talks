@@ -76,7 +76,9 @@
 }
 
 /*
- * 図 (fig/*.svg)。スライドの幅に収め、真ん中に置く
+ * 図 (fig/*.svg)。字と同じ左の線にそろえ、スライドの幅と高さの 6 割に収める。
+ * 図の中も denpa の決まりに合わせる (字は本文の色と控えた字、主の色は線だけ)。
+ * 例外: グラフの棒は値を見せるものなので面を塗る。テストの ✗ と ✓ は状態の色 (赤・緑)
  */
 .quarkdown-slides .fig {
   display: block;
@@ -111,8 +113,9 @@
 @keyframes fig-seat-fold {
   from { transform: rotate(72deg); }
 }
-@keyframes fig-slide-in {
-  from { transform: translateX(220px); }
+@keyframes fig-hold {
+  0%, 99% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -155,8 +158,18 @@
     animation: fig-fade-up 480ms var(--fig-ease) 2200ms both;
   }
 
-  /* 積載量: 2 t を超えた所から手前へ滑る */
-  .quarkdown-slides .present .fig-slide {
-    animation: fig-slide-in 900ms var(--fig-spring) 600ms both;
+  /* テスト: はじめは全部 ✗ (赤)。上から順に ✓ (緑) へ替わる */
+  .quarkdown-slides .present .fig-fail {
+    animation: fig-hold calc(800ms + var(--i, 0) * 450ms) linear;
   }
+  .quarkdown-slides .present .fig-pass {
+    animation: fig-fade 240ms var(--fig-ease) both;
+    animation-delay: calc(800ms + var(--i, 0) * 450ms);
+  }
+}
+
+/* QR コードは小さく、字と同じ左の線に */
+.quarkdown-slides .fig-qr svg {
+  width: 7em;
+  height: 7em;
 }

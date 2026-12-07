@@ -1,0 +1,15 @@
+/* 図 (fig/*.svg) は、配る用の PDF でも本文の幅いっぱいに出す (スライドの HTML の見た目は _seisho-slides.css) */
+.fig {
+  display: block;
+  width: 100%;
+}
+.fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* QR コードは小さく */
+.fig-qr svg {
+  width: 4cm;
+}
