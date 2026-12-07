@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="100%" role="img" aria-label="貨物の要件をテストにした結果。5 つとも通った" font-family="'M PLUS 1 Code', monospace" font-size="24">
+  <rect width="900" height="290" rx="12" fill="#eff1f4"/>
+  <g fill="#232831">
+    <g class="fig-step" style="--i:0"><text x="32" y="50"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 荷室の床面積 ≥ 1 m²</text></g>
+    <g class="fig-step" style="--i:1"><text x="32" y="92"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 荷室の床面積 &gt; 後ろの座席の床面積</text></g>
+    <g class="fig-step" style="--i:2"><text x="32" y="134"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 積める重さ &gt; 後ろの座席の乗員の重さ</text></g>
+    <g class="fig-step" style="--i:3"><text x="32" y="176"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 荷物の出し入れ口 ≥ 800 × 800 mm</text></g>
+    <g class="fig-step" style="--i:4"><text x="32" y="218"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 乗員と荷室の間に仕切りがある</text></g>
+    <g class="fig-step" style="--i:5"><text x="32" y="266" fill="#555e70">5 passed</text></g>
+  </g>
+</svg>

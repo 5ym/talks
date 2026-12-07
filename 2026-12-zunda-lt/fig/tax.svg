@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="100%" role="img" aria-label="1 年の税金と自賠責。乗用は 83,830 円、貨物は 34,930 円" font-family="inherit" font-size="21">
+  <g fill="#555e70">
+    <text x="0" y="60">乗用</text>
+    <text x="0" y="160">貨物</text>
+  </g>
+  <!-- 1 円 = 0.0085px (83,830 円で 712px) -->
+  <g class="fig-bar">
+    <rect x="80" y="30" width="440" height="44" rx="6" fill="#0172ad"/>
+    <rect x="520" y="30" width="194" height="44" fill="#0172ad" fill-opacity="0.55"/>
+    <rect x="714" y="30" width="79" height="44" fill="#cfd5e2"/>
+    <text x="96" y="60" fill="#fff">自動車税 51,750</text>
+    <text x="530" y="60" fill="#fff">重量税 22,800</text>
+  </g>
+  <text x="806" y="60" font-weight="bold" fill="#232831" class="fig-total">83,830</text>
+  <g class="fig-bar fig-late">
+    <rect x="80" y="130" width="75" height="44" rx="6" fill="#0172ad"/>
+    <rect x="155" y="130" width="70" height="44" fill="#0172ad" fill-opacity="0.55"/>
+    <rect x="225" y="130" width="152" height="44" fill="#cfd5e2"/>
+  </g>
+  <text x="392" y="160" font-weight="bold" fill="#232831" class="fig-total fig-late">34,930</text>
+  <g font-size="16" fill="#555e70">
+    <rect x="80" y="202" width="16" height="16" rx="3" fill="#0172ad"/><text x="102" y="216">自動車税</text>
+    <rect x="200" y="202" width="16" height="16" rx="3" fill="#0172ad" fill-opacity="0.55"/><text x="222" y="216">重量税</text>
+    <rect x="304" y="202" width="16" height="16" rx="3" fill="#cfd5e2"/><text x="326" y="216">自賠責</text>
+    <text x="900" y="216" text-anchor="end">円 / 年 (レガシィ、2026 年 10 月時点)</text>
+  </g>
+</svg>

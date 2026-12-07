@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="100%" role="img" aria-label="車両総重量を 2 t の手前に収める。積載量を増やすと 2 t を超えて重量税が上がるので、外せる物を外して重さを調整する" font-family="inherit" font-size="24">
+  <!-- 2 t を超える所は淡い面 -->
+  <rect x="600" y="40" width="300" height="90" fill="#eff1f4"/>
+  <text x="750" y="30" text-anchor="middle" fill="#555e70" font-size="20">重量税が上がる</text>
+  <path d="M600 30 L600 150" stroke="#232831" stroke-width="3"/>
+  <text x="600" y="176" text-anchor="middle" font-weight="bold" fill="#232831">2 t</text>
+  <path d="M40 130 L880 130" stroke="#555e70" stroke-width="2"/>
+  <text x="40" y="176" fill="#555e70" font-size="20">車両総重量 = 車両重量 + 乗員 + 最大積載量</text>
+  <!-- 印: 2 t を超えた所から、手前へ滑る -->
+  <g class="fig-slide">
+    <path d="M580 120 L570 100 L590 100 Z" fill="#0172ad"/>
+    <path d="M580 120 L580 130" stroke="#0172ad" stroke-width="4"/>
+    <text x="566" y="96" text-anchor="end" fill="#0172ad" font-weight="bold">ここに収める</text>
+  </g>
+  <text x="40" y="216" fill="#555e70" font-size="20">スペアタイヤ・ラゲッジボード・内装を外して、車両重量を調整する</text>
+</svg>

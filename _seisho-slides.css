@@ -74,3 +74,89 @@
   color: var(--doa-muted);
   font-weight: normal;
 }
+
+/*
+ * 図 (fig/*.svg)。スライドの幅に収め、真ん中に置く
+ */
+.quarkdown-slides .fig {
+  display: block;
+  width: 100%;
+}
+.quarkdown-slides .fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  margin: 0.75em 0 0;
+}
+
+/*
+ * 図の動き。スライドを開いたとき (reveal.js の .present) に 1 回だけ動く。
+ * denpa の決まりのとおり、CSS で透明度と transform だけを動かし、素の姿は動き終わった姿にする
+ * (配る用の PDF と、動きを減らす設定では、はじめから出そろって見える)
+ */
+.quarkdown-slides {
+  --fig-ease: cubic-bezier(0.2, 0, 0, 1);
+  --fig-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+@keyframes fig-fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes fig-fade {
+  from { opacity: 0; }
+}
+@keyframes fig-grow-x {
+  from { transform: scaleX(0); }
+}
+@keyframes fig-seat-fold {
+  from { transform: rotate(72deg); }
+}
+@keyframes fig-slide-in {
+  from { transform: translateX(220px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quarkdown-slides .fig svg * { transform-box: fill-box; }
+
+  /* 順に出す (style="--i:n" の順) */
+  .quarkdown-slides .present .fig-step {
+    animation: fig-fade-up 480ms var(--fig-ease) both;
+    animation-delay: calc(300ms + var(--i, 0) * 450ms);
+  }
+
+  /* 車: 2 列目の背もたれを倒し、床と仕切りが出る */
+  .quarkdown-slides .present .fig-seat-back {
+    transform-origin: 100% 100%;
+    animation: fig-seat-fold 600ms var(--fig-spring) 300ms both;
+  }
+  .quarkdown-slides .present .fig-floor {
+    transform-origin: 0% 50%;
+    animation: fig-grow-x 480ms var(--fig-ease) 900ms both;
+  }
+  .quarkdown-slides .present :is(.fig-wall, .fig-labels) {
+    animation: fig-fade 480ms var(--fig-ease) 1300ms both;
+  }
+
+  /* 税金: 棒が左から伸びる。貨物は少し遅れて */
+  .quarkdown-slides .present .fig-bar {
+    transform-origin: 0% 50%;
+    animation: fig-grow-x 700ms var(--fig-ease) 300ms both;
+  }
+  .quarkdown-slides .present .fig-total {
+    animation: fig-fade 300ms var(--fig-ease) 900ms both;
+  }
+  .quarkdown-slides .present .fig-bar.fig-late {
+    animation-delay: 1200ms;
+  }
+  .quarkdown-slides .present .fig-total.fig-late {
+    animation-delay: 1800ms;
+  }
+  .quarkdown-slides .present .fig-tax + p {
+    animation: fig-fade-up 480ms var(--fig-ease) 2200ms both;
+  }
+
+  /* 積載量: 2 t を超えた所から手前へ滑る */
+  .quarkdown-slides .present .fig-slide {
+    animation: fig-slide-in 900ms var(--fig-spring) 600ms both;
+  }
+}
