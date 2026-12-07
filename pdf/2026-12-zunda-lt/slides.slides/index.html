@@ -156,7 +156,7 @@ body.quarkdown-slides.quarkdown-slides {
  */
 /* keyframes は fig/anim.html (Quarkdown の .css を通すと中身が捨てられるため) */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .quarkdown-slides .fig svg * { transform-box: fill-box !important; }
 
   /* 順に出す (style="--i:n" の順) */
@@ -210,6 +210,18 @@ body.quarkdown-slides.quarkdown-slides {
 .quarkdown-slides .fig-qr svg {
   width: 7em !important;
   height: 7em !important;
+}
+
+/*
+ * PDF (配る用・カンペ) は動かさず、動き終わった姿で出す。reveal.js は印刷のとき html に print-pdf を付ける。
+ * カンペの PDF はカンペの欄がスライドの下にかぶるので、図を少し低くする
+ */
+html:is(.print-pdf, .reveal-print) .quarkdown-slides .fig svg *,
+html:is(.print-pdf, .reveal-print) .quarkdown-slides .fig-tax + p {
+  animation: none !important;
+}
+html:is(.print-pdf, .reveal-print) .quarkdown-slides .fig svg {
+  max-height: 36vh !important;
 }
 </style><h1 class="page-break" id="乗用車を貨物にして税金を-4-分の-1-にした話">乗用車を貨物にして税金を 4 分の 1 にした話</h1><p>丸山 竜輝 (Doa)</p><style>
 /*
