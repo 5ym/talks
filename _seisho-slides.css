@@ -99,7 +99,7 @@
  */
 /* keyframes は fig/anim.html (Quarkdown の .css を通すと中身が捨てられるため) */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .quarkdown-slides .fig svg * { transform-box: fill-box; }
 
   /* 順に出す (style="--i:n" の順) */
@@ -153,4 +153,16 @@
 .quarkdown-slides .fig-qr svg {
   width: 7em;
   height: 7em;
+}
+
+/*
+ * PDF (配る用・カンペ) は動かさず、動き終わった姿で出す。reveal.js は印刷のとき html に print-pdf を付ける。
+ * カンペの PDF はカンペの欄がスライドの下にかぶるので、図を少し低くする
+ */
+html:is(.print-pdf, .reveal-print) .quarkdown-slides .fig svg *,
+html:is(.print-pdf, .reveal-print) .quarkdown-slides .fig-tax + p {
+  animation: none;
+}
+html:is(.print-pdf, .reveal-print) .quarkdown-slides .fig svg {
+  max-height: 36vh;
 }
