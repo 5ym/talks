@@ -5,11 +5,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency: pdf
 jobs:
   pdf:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.seisho.outputs.page-url }}
     steps:
       - uses: actions/checkout@v7
-      # .doctype {slides} の文書は、発表用の HTML (pdf/<名前>.slides/) と配る用の A4 の PDF になる
-      - uses: 5ym/seisho@v2.1.0
+      # .doctype {slides} の文書は、発表用の HTML (pdf/<名前>.slides/) と配る用の A4 の PDF になる。
+      # どちらも一覧のページと一緒に GitHub Pages に出す
+      - id: seisho
+        uses: 5ym/seisho@v2.2.0
+        with:
+          pages: true
