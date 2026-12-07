@@ -154,56 +154,37 @@ body.quarkdown-slides.quarkdown-slides {
  * denpa の決まりのとおり、CSS で透明度と transform だけを動かし、素の姿は動き終わった姿にする
  * (配る用の PDF と、動きを減らす設定では、はじめから出そろって見える)
  */
-.quarkdown-slides {
-  --fig-ease: cubic-bezier(0.2, 0, 0, 1) !important;
-  --fig-spring: cubic-bezier(0.34, 1.4, 0.64, 1) !important;
-}
-@keyframes fig-fade-up {
-  from { opacity: 0 !important; transform: translateY(12px) !important; }
-}
-@keyframes fig-fade {
-  from { opacity: 0 !important; }
-}
-@keyframes fig-grow-x {
-  from { transform: scaleX(0) !important; }
-}
-@keyframes fig-seat-fold {
-  from { transform: rotate(72deg) !important; }
-}
-@keyframes fig-hold {
-  0%, 99% { opacity: 1 !important; }
-  100% { opacity: 0 !important; }
-}
+/* keyframes は fig/anim.html (Quarkdown の .css を通すと中身が捨てられるため) */
 
 @media (prefers-reduced-motion: no-preference) {
   .quarkdown-slides .fig svg * { transform-box: fill-box !important; }
 
   /* 順に出す (style="--i:n" の順) */
   .quarkdown-slides .present .fig-step {
-    animation: fig-fade-up 480ms var(--fig-ease) both !important;
+    animation: fig-fade-up 480ms cubic-bezier(0.2, 0, 0, 1) both !important;
     animation-delay: calc(300ms + var(--i, 0) * 450ms) !important;
   }
 
   /* 車: 2 列目の背もたれを倒し、床と仕切りが出る */
   .quarkdown-slides .present .fig-seat-back {
     transform-origin: 100% 100% !important;
-    animation: fig-seat-fold 600ms var(--fig-spring) 300ms both !important;
+    animation: fig-seat-fold 600ms cubic-bezier(0.34, 1.4, 0.64, 1) 300ms both !important;
   }
   .quarkdown-slides .present .fig-floor {
     transform-origin: 0% 50% !important;
-    animation: fig-grow-x 480ms var(--fig-ease) 900ms both !important;
+    animation: fig-grow-x 480ms cubic-bezier(0.2, 0, 0, 1) 900ms both !important;
   }
   .quarkdown-slides .present :is(.fig-wall, .fig-labels) {
-    animation: fig-fade 480ms var(--fig-ease) 1300ms both !important;
+    animation: fig-fade 480ms cubic-bezier(0.2, 0, 0, 1) 1300ms both !important;
   }
 
   /* 税金: 棒が左から伸びる。貨物は少し遅れて */
   .quarkdown-slides .present .fig-bar {
     transform-origin: 0% 50% !important;
-    animation: fig-grow-x 700ms var(--fig-ease) 300ms both !important;
+    animation: fig-grow-x 700ms cubic-bezier(0.2, 0, 0, 1) 300ms both !important;
   }
   .quarkdown-slides .present .fig-total {
-    animation: fig-fade 300ms var(--fig-ease) 900ms both !important;
+    animation: fig-fade 300ms cubic-bezier(0.2, 0, 0, 1) 900ms both !important;
   }
   .quarkdown-slides .present .fig-bar.fig-late {
     animation-delay: 1200ms !important;
@@ -212,7 +193,7 @@ body.quarkdown-slides.quarkdown-slides {
     animation-delay: 1800ms !important;
   }
   .quarkdown-slides .present .fig-tax + p {
-    animation: fig-fade-up 480ms var(--fig-ease) 2200ms both !important;
+    animation: fig-fade-up 480ms cubic-bezier(0.2, 0, 0, 1) 2200ms both !important;
   }
 
   /* テスト: はじめは全部 ✗ (赤)。上から順に ✓ (緑) へ替わる */
@@ -220,7 +201,7 @@ body.quarkdown-slides.quarkdown-slides {
     animation: fig-hold calc(800ms + var(--i, 0) * 450ms) linear !important;
   }
   .quarkdown-slides .present .fig-pass {
-    animation: fig-fade 240ms var(--fig-ease) both !important;
+    animation: fig-fade 240ms cubic-bezier(0.2, 0, 0, 1) both !important;
     animation-delay: calc(800ms + var(--i, 0) * 450ms) !important;
   }
 }
@@ -230,7 +211,18 @@ body.quarkdown-slides.quarkdown-slides {
   width: 7em !important;
   height: 7em !important;
 }
-</style><h1 class="page-break" id="乗用車を貨物にして税金を-4-分の-1-にした話">乗用車を貨物にして税金を 4 分の 1 にした話</h1><p>丸山 竜輝 (Doa)</p><aside class="notes" data-hidden=""><p>丸山です。今日は車の話をします。自分の車を乗用から貨物に変えて、自動車税と重量税を 4 分の 1 にしました。自賠責まで入れても、年に 5 万円近く安くなっています。やったことは、ほとんど仕様書を読んでテストを通す作業だったので、その話をします。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物登録とは">貨物登録とは</h2><ul><li>車検証の「用途」を乗用から <strong>貨物</strong> に変える手続き (構造等変更)</li><li>レガシィ (ステーションワゴン) とデリカ D:5 で、自分で通した</li></ul><div class="container fig fig-car"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="100%" role="img" aria-label="ステーションワゴンを横から見た図。2 列目の右側の座席を倒して固定し、その後ろを荷室にして、前に仕切りを入れる" font-family="inherit" font-size="18">
+</style><h1 class="page-break" id="乗用車を貨物にして税金を-4-分の-1-にした話">乗用車を貨物にして税金を 4 分の 1 にした話</h1><p>丸山 竜輝 (Doa)</p><style>
+/*
+ * 図の動きの keyframes。Quarkdown の .css は宣言に !important を付け、keyframes の中の !important は
+ * ブラウザが捨てるので、keyframes だけはここに素の CSS で書く。動かす指定は _seisho-slides.css
+ */
+@keyframes fig-fade-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fig-fade { from { opacity: 0; } }
+@keyframes fig-grow-x { from { transform: scaleX(0); } }
+@keyframes fig-seat-fold { from { transform: rotate(72deg); } }
+@keyframes fig-hold { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+</style>
+<aside class="notes" data-hidden=""><p>丸山です。今日は車の話をします。自分の車を乗用から貨物に変えて、自動車税と重量税を 4 分の 1 にしました。自賠責まで入れても、年に 5 万円近く安くなっています。やったことは、ほとんど仕様書を読んでテストを通す作業だったので、その話をします。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物登録とは">貨物登録とは</h2><ul><li>車検証の「用途」を乗用から <strong>貨物</strong> に変える手続き (構造等変更)</li><li>レガシィ (ステーションワゴン) とデリカ D:5 で、自分で通した</li></ul><div class="container fig fig-car"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="100%" role="img" aria-label="ステーションワゴンを横から見た図。2 列目の右側の座席を倒して固定し、その後ろを荷室にして、前に仕切りを入れる" font-family="inherit" font-size="18">
   <g fill="none" stroke="#232831" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path d="M40 170 L40 140 Q44 122 70 118 L150 108 L215 62 Q222 56 236 56 L520 56 Q536 56 548 66 L592 112 Q600 122 600 140 L600 170"/>
     <path d="M40 170 L88 170 M172 170 L468 170 M552 170 L600 170"/>
