@@ -36,7 +36,7 @@ body.quarkdown-slides.quarkdown-slides {
     size: 1280.0px 720.0px;}
 </style>
     <script>prepare(new SlidesDocument());</script>
-<template id="sidebar-template"><nav class="sidebar" role="doc-toc"><ol><li data-target-id="乗用車を貨物にして税金を半分にした話" data-depth="1"><a href="#乗用車を貨物にして税金を半分にした話">乗用車を貨物にして税金を半分にした話</a><ol><li data-target-id="貨物登録とは" data-depth="2"><a href="#貨物登録とは">貨物登録とは</a></li><li data-target-id="いくら変わるか-レガシィ1-年あたり" data-depth="2"><a href="#いくら変わるか-レガシィ1-年あたり">いくら変わるか (レガシィ、1 年あたり)</a></li><li data-target-id="代わりに増えるもの" data-depth="2"><a href="#代わりに増えるもの">代わりに増えるもの</a></li><li data-target-id="仕様書を読む" data-depth="2"><a href="#仕様書を読む">仕様書を読む</a></li><li data-target-id="貨物の要件-要約" data-depth="2"><a href="#貨物の要件-要約">貨物の要件 (要約)</a></li><li data-target-id="実装" data-depth="2"><a href="#実装">実装</a></li><li data-target-id="最大積載量の最適化" data-depth="2"><a href="#最大積載量の最適化">最大積載量の最適化</a></li><li data-target-id="自動化した" data-depth="2"><a href="#自動化した">自動化した</a></li><li data-target-id="学んだこと" data-depth="2"><a href="#学んだこと">学んだこと</a></li></ol></li><li data-target-id="ありがとうございました" data-depth="1"><a href="#ありがとうございました">ありがとうございました</a></li></ol></nav>
+<template id="sidebar-template"><nav class="sidebar" role="doc-toc"><ol><li data-target-id="乗用車を貨物にして税金を半分にした話" data-depth="1"><a href="#乗用車を貨物にして税金を半分にした話">乗用車を貨物にして税金を半分にした話</a><ol><li data-target-id="貨物登録とは" data-depth="2"><a href="#貨物登録とは">貨物登録とは</a></li><li data-target-id="いくら変わるか-レガシィ1-年あたり" data-depth="2"><a href="#いくら変わるか-レガシィ1-年あたり">いくら変わるか (レガシィ、1 年あたり)</a></li><li data-target-id="代わりに増えるもの" data-depth="2"><a href="#代わりに増えるもの">代わりに増えるもの</a></li><li data-target-id="仕様書を読む" data-depth="2"><a href="#仕様書を読む">仕様書を読む</a></li><li data-target-id="貨物の要件をテストにする" data-depth="2"><a href="#貨物の要件をテストにする">貨物の要件をテストにする</a></li><li data-target-id="実装" data-depth="2"><a href="#実装">実装</a></li><li data-target-id="最大積載量の最適化" data-depth="2"><a href="#最大積載量の最適化">最大積載量の最適化</a></li><li data-target-id="自動化した" data-depth="2"><a href="#自動化した">自動化した</a></li><li data-target-id="学んだこと" data-depth="2"><a href="#学んだこと">学んだこと</a></li></ol></li><li data-target-id="ありがとうございました" data-depth="1"><a href="#ありがとうございました">ありがとうございました</a></li></ol></nav>
 </template>  </head>
   <body class="quarkdown quarkdown-slides">
     <div class="reveal">
@@ -116,7 +116,190 @@ body.quarkdown-slides.quarkdown-slides {
   color: var(--doa-muted) !important;
   font-weight: normal !important;
 }
-</style><h1 class="page-break" id="乗用車を貨物にして税金を半分にした話">乗用車を貨物にして税金を半分にした話</h1><p>丸山 竜輝 (Doa)</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物登録とは">貨物登録とは</h2><ul><li>車検証の「用途」を <strong>乗用 → 貨物</strong> に変える手続き (構造等変更)</li><li>税金の区分が変わって安くなる</li><li>レガシィ (ステーションワゴン) とデリカ D:5 で、自分で通した</li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="いくら変わるか-レガシィ1-年あたり">いくら変わるか (レガシィ、1 年あたり)</h2><table><thead><tr><th></th><th align="right">乗用</th><th align="right">貨物</th></tr></thead><tbody><tr><td>自動車税</td><td align="right">51,750</td><td align="right">8,800</td></tr><tr><td>重量税</td><td align="right">22,800</td><td align="right">8,200</td></tr><tr><td>自賠責</td><td align="right">9,280</td><td align="right">17,930</td></tr><tr><td><strong>合計</strong></td><td align="right"><strong>83,830</strong></td><td align="right"><strong>34,930</strong></td></tr></tbody></table><p><strong>年 48,900 円安くなる</strong> (2026 年 10 月時点)</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="代わりに増えるもの">代わりに増えるもの</h2><ul><li>車検が <strong>毎年</strong> になる (検査手数料が年に 1 回増える)</li><li>高速は <strong>中型車</strong> の料金 (普通車の 1.2 倍)</li><li>中型車は <strong>休日割引の対象外</strong></li><li>年に 8,000 km 以上 高速に乗るなら、元が取れないこともある</li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="仕様書を読む">仕様書を読む</h2><p>基準は 1 か所に書かれていない。層になっている。</p><ol><li><strong>道路運送車両法</strong>: 大まかなことだけ</li><li><strong>国の通達</strong>: 「貨物」の定義 (依命通達)</li><li><strong>NALTEC の審査事務規程</strong>: 実際の判定のしかた</li></ol><p>上の層だけ読んでも、検査には通らない</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物の要件-要約">貨物の要件 (要約)</h2><ul><li>荷室の床面積が <strong>1 m² 以上</strong></li><li>荷室の床面積 &gt; 後ろの座席の床面積</li><li>積める重さ &gt; 後ろの座席の乗員の重さ</li><li>荷物の出し入れ口が <strong>800 × 800 mm 以上</strong></li><li>乗員と荷室の間に <strong>仕切り</strong> がある</li></ul><p>→ テストケースにして、1 つずつ通す</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="実装">実装</h2><ul><li>2 列目の座席を倒して <strong>固定</strong> (チェーンでストライカーに留める)</li><li>仕切りは棚用の金網を曲げて差し込む</li><li>床は平らでなくてよい (通達に「積載に支障がない限り含める」)</li><li>開口部は「荷室の高さ」ではなく「入口の高さ」を測る</li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="最大積載量の最適化">最大積載量の最適化</h2><ul><li>積載量は 50 kg 単位で、取れる最大を取るよう言われる</li><li>でも <strong>車両総重量が 2 t を超えると重量税が上がる</strong></li><li>スペアタイヤ、ラゲッジボード、内装を外して重さを調整する</li></ul><p>→ 制約付きの最適化問題</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="自動化した">自動化した</h2><ul><li>毎回 Excel で計算するのが面倒になった</li><li>重量分布の計算を Web の道具にした</li><li>仕入れから販売までの工程を台帳にした: <strong>トドロク</strong><ul><li>持ち物、現金が要る窓口、かかった費用を 1 か所に残す</li></ul></li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="学んだこと">学んだこと</h2><ul><li>法律は <strong>仕様書</strong>、検査は <strong>レビュー</strong></li><li>根拠 (条文・通達) を示せば、話が通る</li><li>2025 年 4 月から、事前の書類審査が要らなくなった (仕様は変わる)</li><li>手順を書いておけば、次の人が楽になる</li></ul><div class="page-break" data-hidden=""></div><h1 class="page-break" id="ありがとうございました">ありがとうございました</h1><p>ブログ: 「ステーションワゴンを貨物登録して税金を安くしてみた」</p></div>
+
+/*
+ * 図 (fig/*.svg)。スライドの幅に収め、真ん中に置く
+ */
+.quarkdown-slides .fig {
+  display: block !important;
+  width: 100% !important;
+}
+.quarkdown-slides .fig svg {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 60vh !important;
+  margin: 0.75em 0 0 !important;
+}
+
+/*
+ * 図の動き。スライドを開いたとき (reveal.js の .present) に 1 回だけ動く。
+ * denpa の決まりのとおり、CSS で透明度と transform だけを動かし、素の姿は動き終わった姿にする
+ * (配る用の PDF と、動きを減らす設定では、はじめから出そろって見える)
+ */
+.quarkdown-slides {
+  --fig-ease: cubic-bezier(0.2, 0, 0, 1) !important;
+  --fig-spring: cubic-bezier(0.34, 1.4, 0.64, 1) !important;
+}
+@keyframes fig-fade-up {
+  from { opacity: 0 !important; transform: translateY(12px) !important; }
+}
+@keyframes fig-fade {
+  from { opacity: 0 !important; }
+}
+@keyframes fig-grow-x {
+  from { transform: scaleX(0) !important; }
+}
+@keyframes fig-seat-fold {
+  from { transform: rotate(72deg) !important; }
+}
+@keyframes fig-slide-in {
+  from { transform: translateX(220px) !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quarkdown-slides .fig svg * { transform-box: fill-box !important; }
+
+  /* 順に出す (style="--i:n" の順) */
+  .quarkdown-slides .present .fig-step {
+    animation: fig-fade-up 480ms var(--fig-ease) both !important;
+    animation-delay: calc(300ms + var(--i, 0) * 450ms) !important;
+  }
+
+  /* 車: 2 列目の背もたれを倒し、床と仕切りが出る */
+  .quarkdown-slides .present .fig-seat-back {
+    transform-origin: 100% 100% !important;
+    animation: fig-seat-fold 600ms var(--fig-spring) 300ms both !important;
+  }
+  .quarkdown-slides .present .fig-floor {
+    transform-origin: 0% 50% !important;
+    animation: fig-grow-x 480ms var(--fig-ease) 900ms both !important;
+  }
+  .quarkdown-slides .present :is(.fig-wall, .fig-labels) {
+    animation: fig-fade 480ms var(--fig-ease) 1300ms both !important;
+  }
+
+  /* 税金: 棒が左から伸びる。貨物は少し遅れて */
+  .quarkdown-slides .present .fig-bar {
+    transform-origin: 0% 50% !important;
+    animation: fig-grow-x 700ms var(--fig-ease) 300ms both !important;
+  }
+  .quarkdown-slides .present .fig-total {
+    animation: fig-fade 300ms var(--fig-ease) 900ms both !important;
+  }
+  .quarkdown-slides .present .fig-bar.fig-late {
+    animation-delay: 1200ms !important;
+  }
+  .quarkdown-slides .present .fig-total.fig-late {
+    animation-delay: 1800ms !important;
+  }
+  .quarkdown-slides .present .fig-tax + p {
+    animation: fig-fade-up 480ms var(--fig-ease) 2200ms both !important;
+  }
+
+  /* 積載量: 2 t を超えた所から手前へ滑る */
+  .quarkdown-slides .present .fig-slide {
+    animation: fig-slide-in 900ms var(--fig-spring) 600ms both !important;
+  }
+}
+</style><h1 class="page-break" id="乗用車を貨物にして税金を半分にした話">乗用車を貨物にして税金を半分にした話</h1><p>丸山 竜輝 (Doa)</p><aside class="notes" data-hidden=""><p>丸山です。今日はコードの話ではなく、車の話をします。ただ、やったことはほぼ仕様書を読んでテストを通す作業でした。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物登録とは">貨物登録とは</h2><ul><li>車検証の「用途」を <strong>乗用 → 貨物</strong> に変える手続き (構造等変更)</li><li>レガシィ (ステーションワゴン) とデリカ D:5 で、自分で通した</li></ul><div class="container fig fig-car"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="100%" role="img" aria-label="ステーションワゴンを横から見た図。2 列目の座席を倒し、その後ろを荷室にして、前に仕切りを入れる" font-family="inherit" font-size="18">
+  <g fill="none" stroke="#232831" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 170 L40 140 Q44 122 70 118 L150 108 L215 62 Q222 56 236 56 L520 56 Q536 56 548 66 L592 112 Q600 122 600 140 L600 170"/>
+    <path d="M40 170 L88 170 M172 170 L468 170 M552 170 L600 170"/>
+    <path d="M88 170 A42 42 0 0 1 172 170 M468 170 A42 42 0 0 1 552 170"/>
+    <path d="M222 68 L170 108 L262 108 L262 68 Z M276 68 L276 108 L380 108 L380 68 Z M394 68 L394 108 L560 108 L528 68 Z" stroke="#555e70" stroke-width="2"/>
+  </g>
+  <circle cx="130" cy="172" r="30" fill="none" stroke="#232831" stroke-width="3"/>
+  <circle cx="510" cy="172" r="30" fill="none" stroke="#232831" stroke-width="3"/>
+  <!-- 前の座席 -->
+  <path d="M232 152 L270 152 M262 152 L248 100" fill="none" stroke="#555e70" stroke-width="6" stroke-linecap="round"/>
+  <!-- 2 列目の座席: 背もたれを前へ倒す -->
+  <g class="fig-seat">
+    <path d="M330 150 L384 150" fill="none" stroke="#555e70" stroke-width="6" stroke-linecap="round"/>
+    <path class="fig-seat-back" d="M384 144 L334 140" fill="none" stroke="#555e70" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- 仕切りと荷室 -->
+  <path class="fig-wall" d="M318 156 L318 70" stroke="#0172ad" stroke-width="4" stroke-dasharray="8 6"/>
+  <path class="fig-floor" d="M322 160 L590 160" stroke="#0172ad" stroke-width="6" stroke-linecap="round"/>
+  <g class="fig-labels" fill="#232831">
+    <text x="456" y="146" text-anchor="middle" font-weight="bold">荷室</text>
+    <text x="318" y="230" text-anchor="middle" fill="#555e70">仕切り</text>
+    <path d="M318 210 L318 168" stroke="#555e70" stroke-width="1.5"/>
+  </g>
+</svg>
+</div><aside class="notes" data-hidden=""><p>車検証には「用途」という欄があって、ふつうの車は乗用です。これを貨物に変えると、税金の区分が変わります。2 列目の座席を倒して固定し、仕切りを入れて、後ろを荷室にします。レガシィとデリカの 2 台で、業者に頼まず自分で検査に通しました。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="いくら変わるか-レガシィ1-年あたり">いくら変わるか (レガシィ、1 年あたり)</h2><div class="container fig fig-tax"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="100%" role="img" aria-label="1 年の税金と自賠責。乗用は 83,830 円、貨物は 34,930 円" font-family="inherit" font-size="21">
+  <g fill="#555e70">
+    <text x="0" y="60">乗用</text>
+    <text x="0" y="160">貨物</text>
+  </g>
+  <!-- 1 円 = 0.0085px (83,830 円で 712px) -->
+  <g class="fig-bar">
+    <rect x="80" y="30" width="440" height="44" rx="6" fill="#0172ad"/>
+    <rect x="520" y="30" width="194" height="44" fill="#0172ad" fill-opacity="0.55"/>
+    <rect x="714" y="30" width="79" height="44" fill="#cfd5e2"/>
+    <text x="96" y="60" fill="#fff">自動車税 51,750</text>
+    <text x="530" y="60" fill="#fff">重量税 22,800</text>
+  </g>
+  <text x="806" y="60" font-weight="bold" fill="#232831" class="fig-total">83,830</text>
+  <g class="fig-bar fig-late">
+    <rect x="80" y="130" width="75" height="44" rx="6" fill="#0172ad"/>
+    <rect x="155" y="130" width="70" height="44" fill="#0172ad" fill-opacity="0.55"/>
+    <rect x="225" y="130" width="152" height="44" fill="#cfd5e2"/>
+  </g>
+  <text x="392" y="160" font-weight="bold" fill="#232831" class="fig-total fig-late">34,930</text>
+  <g font-size="16" fill="#555e70">
+    <rect x="80" y="202" width="16" height="16" rx="3" fill="#0172ad"/><text x="102" y="216">自動車税</text>
+    <rect x="200" y="202" width="16" height="16" rx="3" fill="#0172ad" fill-opacity="0.55"/><text x="222" y="216">重量税</text>
+    <rect x="304" y="202" width="16" height="16" rx="3" fill="#cfd5e2"/><text x="326" y="216">自賠責</text>
+    <text x="900" y="216" text-anchor="end">円 / 年 (レガシィ、2026 年 10 月時点)</text>
+  </g>
+</svg>
+</div><p><strong>年 48,900 円安くなる</strong></p><aside class="notes" data-hidden=""><p>レガシィで、1 年あたりの自動車税・重量税・自賠責を比べました。自動車税が 51,750 円から 8,800 円になるのがいちばん大きいです。自賠責は貨物のほうが高くなりますが、合計で 83,830 円から 34,930 円、年 48,900 円安くなります。数字は 2026 年 10 月時点です。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="代わりに増えるもの">代わりに増えるもの</h2><ul><li>車検が <strong>毎年</strong> になる (検査手数料が年に 1 回増える)</li><li>高速は <strong>中型車</strong> の料金 (普通車の 1.2 倍)</li><li>中型車は <strong>休日割引の対象外</strong></li><li>年に 8,000 km 以上 高速に乗るなら、元が取れないこともある</li></ul><aside class="notes" data-hidden=""><p>もちろんタダではありません。車検が毎年になります。高速は中型車の料金で 1.2 倍、休日割引も使えません。高速をたくさん走る人は、元が取れないこともあります。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="仕様書を読む">仕様書を読む</h2><p>基準は 1 か所に書かれていない。層になっている。</p><div class="container fig fig-layers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="100%" role="img" aria-label="基準の 3 つの層。道路運送車両法は大まかなことだけ、国の通達が貨物を定義し、NALTEC の審査事務規程が実際の判定のしかたを決める。検査はいちばん下の層で判定する" font-family="inherit" font-size="24">
+  <g class="fig-step" style="--i:0">
+    <rect x="230" y="6" width="300" height="68" rx="10" fill="#eff1f4"/>
+    <text x="380" y="49" text-anchor="middle" font-weight="bold" fill="#232831">道路運送車両法</text>
+    <text x="550" y="49" fill="#555e70" font-size="20">大まかなことだけ</text>
+  </g>
+  <g class="fig-step" style="--i:1">
+    <rect x="140" y="94" width="480" height="68" rx="10" fill="#eff1f4"/>
+    <text x="380" y="137" text-anchor="middle" font-weight="bold" fill="#232831">国の通達</text>
+    <text x="640" y="137" fill="#555e70" font-size="20">「貨物」の定義</text>
+  </g>
+  <g class="fig-step" style="--i:2">
+    <rect x="40" y="182" width="680" height="68" rx="10" fill="#eff1f4"/>
+    <path d="M40 194 L40 238" stroke="#0172ad" stroke-width="5" stroke-linecap="round"/>
+    <text x="380" y="225" text-anchor="middle" font-weight="bold" fill="#232831">NALTEC の審査事務規程</text>
+    <text x="740" y="225" fill="#0172ad" font-size="20" font-weight="bold">検査はここ</text>
+  </g>
+</svg>
+</div><aside class="notes" data-hidden=""><p>ここからがエンジニアっぽい話です。基準は法律だけ読んでも分かりません。法律は大まかなことだけで、「貨物とは何か」は国の通達、実際の判定のしかたは NALTEC の審査事務規程に書いてあります。検査でいちばん効くのは、いちばん下の規程です。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物の要件をテストにする">貨物の要件をテストにする</h2><div class="container fig fig-tests"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="100%" role="img" aria-label="貨物の要件をテストにした結果。5 つとも通った" font-family="'M PLUS 1 Code', monospace" font-size="24">
+  <rect width="900" height="290" rx="12" fill="#eff1f4"/>
+  <g fill="#232831">
+    <g class="fig-step" style="--i:0"><text x="32" y="50"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 荷室の床面積 ≥ 1 m²</text></g>
+    <g class="fig-step" style="--i:1"><text x="32" y="92"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 荷室の床面積 &gt; 後ろの座席の床面積</text></g>
+    <g class="fig-step" style="--i:2"><text x="32" y="134"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 積める重さ &gt; 後ろの座席の乗員の重さ</text></g>
+    <g class="fig-step" style="--i:3"><text x="32" y="176"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 荷物の出し入れ口 ≥ 800 × 800 mm</text></g>
+    <g class="fig-step" style="--i:4"><text x="32" y="218"><tspan fill="#1f7a3a" font-weight="bold">✓</tspan> 乗員と荷室の間に仕切りがある</text></g>
+    <g class="fig-step" style="--i:5"><text x="32" y="266" fill="#555e70">5 passed</text></g>
+  </g>
+</svg>
+</div><aside class="notes" data-hidden=""><p>規程を読むと、要件はこの 5 つに整理できました。これをテストケースにして、1 つずつ通るように車を直していきました。全部通れば検査に持っていく、というやり方です。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="実装">実装</h2><ul><li>2 列目の座席を倒して <strong>固定</strong> (チェーンでストライカーに留める)</li><li>仕切りは棚用の金網を曲げて差し込む</li><li>床は平らでなくてよい (通達に「積載に支障がない限り含める」)</li><li>開口部は「荷室の高さ」ではなく「入口の高さ」を測る</li></ul><aside class="notes" data-hidden=""><p>実装です。座席は倒すだけでは駄目で、固定が要ります。チェーンで留めました。仕切りはホームセンターの棚用の金網です。床が平らでなくても荷室に含めてよい、と通達に書いてあるのが効きました。仕様の言葉を正確に読むと、作る量が減ります。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="最大積載量の最適化">最大積載量の最適化</h2><ul><li>積載量は 50 kg 単位で、取れる最大を取るよう言われる</li><li>でも <strong>車両総重量が 2 t を超えると重量税が上がる</strong></li></ul><div class="container fig fig-weight"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 230" width="100%" role="img" aria-label="車両総重量を 2 t の手前に収める。積載量を増やすと 2 t を超えて重量税が上がるので、外せる物を外して重さを調整する" font-family="inherit" font-size="24">
+  <!-- 2 t を超える所は淡い面 -->
+  <rect x="600" y="40" width="300" height="90" fill="#eff1f4"/>
+  <text x="750" y="30" text-anchor="middle" fill="#555e70" font-size="20">重量税が上がる</text>
+  <path d="M600 30 L600 150" stroke="#232831" stroke-width="3"/>
+  <text x="600" y="176" text-anchor="middle" font-weight="bold" fill="#232831">2 t</text>
+  <path d="M40 130 L880 130" stroke="#555e70" stroke-width="2"/>
+  <text x="40" y="176" fill="#555e70" font-size="20">車両総重量 = 車両重量 + 乗員 + 最大積載量</text>
+  <!-- 印: 2 t を超えた所から、手前へ滑る -->
+  <g class="fig-slide">
+    <path d="M580 120 L570 100 L590 100 Z" fill="#0172ad"/>
+    <path d="M580 120 L580 130" stroke="#0172ad" stroke-width="4"/>
+    <text x="566" y="96" text-anchor="end" fill="#0172ad" font-weight="bold">ここに収める</text>
+  </g>
+  <text x="40" y="216" fill="#555e70" font-size="20">スペアタイヤ・ラゲッジボード・内装を外して、車両重量を調整する</text>
+</svg>
+</div><aside class="notes" data-hidden=""><p>最後の山が重さです。積載量は取れる最大を取るよう言われますが、車両総重量が 2 t を超えると重量税が上がります。スペアタイヤや内装を外して車両重量を調整し、2 t の手前に収めました。制約付きの最適化問題です。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="自動化した">自動化した</h2><ul><li>毎回 Excel で計算するのが面倒になった</li><li>重量分布の計算を Web の道具にした</li><li>仕入れから販売までの工程を台帳にした: <strong>トドロク</strong><ul><li>持ち物、現金が要る窓口、かかった費用を 1 か所に残す</li></ul></li></ul><aside class="notes" data-hidden=""><p>2 台目で、毎回 Excel で計算するのが面倒になりました。重量の計算を Web の道具にして、工程はトドロクという台帳にまとめています。</p></aside><div class="page-break" data-hidden=""></div><h2 class="page-break" id="学んだこと">学んだこと</h2><ul><li>法律は <strong>仕様書</strong>、検査は <strong>レビュー</strong></li><li>根拠 (条文・通達) を示せば、話が通る</li><li>2025 年 4 月から、事前の書類審査が要らなくなった (仕様は変わる)</li><li>手順を書いておけば、次の人が楽になる</li></ul><aside class="notes" data-hidden=""><p>法律は仕様書で、検査はレビューでした。根拠を示せば話が通るのも、コードレビューと同じです。仕様は変わるので、手順を書いて残しておくのが大事です。</p></aside><div class="page-break" data-hidden=""></div><h1 class="page-break" id="ありがとうございました">ありがとうございました</h1><p>ブログ: 「ステーションワゴンを貨物登録して税金を安くしてみた」</p><aside class="notes" data-hidden=""><p>詳しい手順はブログに書いています。ありがとうございました。</p></aside></div>
     </div>
   </body>
 </html>
