@@ -1,10 +1,6 @@
 .docname {乗用車を貨物にして税金を半分にした話}
 .docauthor {丸山 竜輝 (Doa)}
 .doctype {slides}
-.doclang {Japanese}
-.theme {paperwhite} layout:{focus}
-.font {GoogleFonts:BIZ UDPGothic} code:{GoogleFonts:M PLUS 1 Code} size:{30px}
-.slides transition:{fade}
 
 # 乗用車を貨物にして税金を半分にした話
 

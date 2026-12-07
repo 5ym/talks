@@ -1,0 +1,33 @@
+/* Doa の色 (corp の --doa-primary-text #02659a・--doa-fg #232831) に合わせたスライドのデザイン */
+.quarkdown-slides {
+  --doa-blue: #02659a;
+  --doa-fg: #232831;
+  --qd-main-color: var(--doa-fg);
+  --qd-link-color: var(--doa-blue);
+  --qd-primary-color: var(--doa-blue);
+  --qd-color-on-primary: #fff;
+}
+
+/* 見出しの黒い帯をやめ、白地に青の線で区切る */
+.quarkdown-slides.quarkdown-slides.quarkdown-slides h2 {
+  background: none;
+  color: var(--doa-blue);
+  border-bottom: 4px solid var(--doa-blue);
+}
+
+/* 表紙と終わりの h1 は青の帯 */
+.quarkdown-slides.quarkdown-slides.quarkdown-slides h1 {
+  background: var(--doa-blue);
+  color: #fff;
+}
+
+/* 強調は青 */
+.quarkdown-slides strong {
+  color: var(--doa-blue);
+}
+
+/* 表の見出しと合計行 */
+.quarkdown-slides th {
+  border-bottom: 2px solid var(--doa-blue);
+}
+
