@@ -19,6 +19,6 @@ jobs:
       # .doctype {slides} の文書は、発表用の HTML (pdf/<名前>.slides/) と配る用の A4 の PDF になる。
       # どちらも一覧のページと一緒に GitHub Pages に出す
       - id: seisho
-        uses: 5ym/seisho@v2.2.0
+        uses: 5ym/seisho@v2.3.0
         with:
           pages: true
