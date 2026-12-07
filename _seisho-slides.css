@@ -97,56 +97,37 @@
  * denpa の決まりのとおり、CSS で透明度と transform だけを動かし、素の姿は動き終わった姿にする
  * (配る用の PDF と、動きを減らす設定では、はじめから出そろって見える)
  */
-.quarkdown-slides {
-  --fig-ease: cubic-bezier(0.2, 0, 0, 1);
-  --fig-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-@keyframes fig-fade-up {
-  from { opacity: 0; transform: translateY(12px); }
-}
-@keyframes fig-fade {
-  from { opacity: 0; }
-}
-@keyframes fig-grow-x {
-  from { transform: scaleX(0); }
-}
-@keyframes fig-seat-fold {
-  from { transform: rotate(72deg); }
-}
-@keyframes fig-hold {
-  0%, 99% { opacity: 1; }
-  100% { opacity: 0; }
-}
+/* keyframes は fig/anim.html (Quarkdown の .css を通すと中身が捨てられるため) */
 
 @media (prefers-reduced-motion: no-preference) {
   .quarkdown-slides .fig svg * { transform-box: fill-box; }
 
   /* 順に出す (style="--i:n" の順) */
   .quarkdown-slides .present .fig-step {
-    animation: fig-fade-up 480ms var(--fig-ease) both;
+    animation: fig-fade-up 480ms cubic-bezier(0.2, 0, 0, 1) both;
     animation-delay: calc(300ms + var(--i, 0) * 450ms);
   }
 
   /* 車: 2 列目の背もたれを倒し、床と仕切りが出る */
   .quarkdown-slides .present .fig-seat-back {
     transform-origin: 100% 100%;
-    animation: fig-seat-fold 600ms var(--fig-spring) 300ms both;
+    animation: fig-seat-fold 600ms cubic-bezier(0.34, 1.4, 0.64, 1) 300ms both;
   }
   .quarkdown-slides .present .fig-floor {
     transform-origin: 0% 50%;
-    animation: fig-grow-x 480ms var(--fig-ease) 900ms both;
+    animation: fig-grow-x 480ms cubic-bezier(0.2, 0, 0, 1) 900ms both;
   }
   .quarkdown-slides .present :is(.fig-wall, .fig-labels) {
-    animation: fig-fade 480ms var(--fig-ease) 1300ms both;
+    animation: fig-fade 480ms cubic-bezier(0.2, 0, 0, 1) 1300ms both;
   }
 
   /* 税金: 棒が左から伸びる。貨物は少し遅れて */
   .quarkdown-slides .present .fig-bar {
     transform-origin: 0% 50%;
-    animation: fig-grow-x 700ms var(--fig-ease) 300ms both;
+    animation: fig-grow-x 700ms cubic-bezier(0.2, 0, 0, 1) 300ms both;
   }
   .quarkdown-slides .present .fig-total {
-    animation: fig-fade 300ms var(--fig-ease) 900ms both;
+    animation: fig-fade 300ms cubic-bezier(0.2, 0, 0, 1) 900ms both;
   }
   .quarkdown-slides .present .fig-bar.fig-late {
     animation-delay: 1200ms;
@@ -155,7 +136,7 @@
     animation-delay: 1800ms;
   }
   .quarkdown-slides .present .fig-tax + p {
-    animation: fig-fade-up 480ms var(--fig-ease) 2200ms both;
+    animation: fig-fade-up 480ms cubic-bezier(0.2, 0, 0, 1) 2200ms both;
   }
 
   /* テスト: はじめは全部 ✗ (赤)。上から順に ✓ (緑) へ替わる */
@@ -163,7 +144,7 @@
     animation: fig-hold calc(800ms + var(--i, 0) * 450ms) linear;
   }
   .quarkdown-slides .present .fig-pass {
-    animation: fig-fade 240ms var(--fig-ease) both;
+    animation: fig-fade 240ms cubic-bezier(0.2, 0, 0, 1) both;
     animation-delay: calc(800ms + var(--i, 0) * 450ms);
   }
 }

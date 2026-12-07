@@ -1,0 +1,11 @@
+<style>
+/*
+ * 図の動きの keyframes。Quarkdown の .css は宣言に !important を付け、keyframes の中の !important は
+ * ブラウザが捨てるので、keyframes だけはここに素の CSS で書く。動かす指定は _seisho-slides.css
+ */
+@keyframes fig-fade-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fig-fade { from { opacity: 0; } }
+@keyframes fig-grow-x { from { transform: scaleX(0); } }
+@keyframes fig-seat-fold { from { transform: rotate(72deg); } }
+@keyframes fig-hold { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+</style>
