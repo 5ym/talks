@@ -8,6 +8,6 @@ main に push すると [seisho](https://github.com/5ym/seisho) が PDF にし�
 
 | フォルダ | 内容 |
 |---|---|
-| [2026-12-zunda-lt](2026-12-zunda-lt/) | ZUNDA の LT「引っ越しで車の手続きを自分でやってみた」 |
+| [2026-12-zunda-lt](2026-12-zunda-lt/) | ZUNDA の LT「乗用車を貨物にして税金を半分にした話」 |
 
 手元で見るときは `quarkdown c 2026-12-zunda-lt/slides.qd -p` (ブラウザで開く)。
