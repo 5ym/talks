@@ -40,39 +40,82 @@ body.quarkdown-slides.quarkdown-slides {
 </template>  </head>
   <body class="quarkdown quarkdown-slides">
     <div class="reveal">
-      <div class="slides"><script data-hidden="">window.slidesConfig = {transitionStyle: 'fade',transitionSpeed: 'default',};</script><style data-hidden="">/* Doa の色 (corp の --doa-primary-text #02659a・--doa-fg #232831) に合わせたスライドのデザイン */
+      <div class="slides"><script data-hidden="">window.slidesConfig = {transitionStyle: 'fade',transitionSpeed: 'default',};</script><style data-hidden="">/*
+ * スライドの見た目。denpa の見た目の決まり (danything/denpa の docs/design.md) に合わせる。
+ * 塗らない。囲みすぎない。浮かせすぎない。でも、ちゃんと伝わる。
+ * - 強弱は色ではなく、字の大きさ・太さと控えた字の順位で付ける
+ * - 主の色 (azure) は線と淡い光だけに使い、字や面を塗らない
+ * - 表紙と終わりは「見せる画面」なので、主の色の淡い光を地に敷いてよい
+ */
 .quarkdown-slides {
-  --doa-blue: #02659a !important;
+  --doa-bg: #fff !important;
   --doa-fg: #232831 !important;
+  --doa-muted: #555e70 !important; /* 白の上で 4.5:1 以上 */
+  --doa-line: #dfe3eb !important;
+  --doa-primary: #0172ad !important; /* azure-550 */
+  --doa-glow: color-mix(in srgb, var(--doa-primary) 12%, transparent) !important;
+  --qd-background-color: var(--doa-bg) !important;
   --qd-main-color: var(--doa-fg) !important;
-  --qd-link-color: var(--doa-blue) !important;
-  --qd-primary-color: var(--doa-blue) !important;
-  --qd-color-on-primary: #fff !important;
+  --qd-heading-color: var(--doa-fg) !important;
+  --qd-link-color: var(--doa-primary) !important;
+  --qd-primary-color: var(--doa-line) !important;
+  --qd-color-on-primary: var(--doa-fg) !important;
 }
 
-/* 見出しの黒い帯をやめ、白地に青の線で区切る */
+/* 見出しは塗らず、帯も線も付けない。大きさと太さだけで本文より強くする */
+.quarkdown-slides.quarkdown-slides.quarkdown-slides h1,
 .quarkdown-slides.quarkdown-slides.quarkdown-slides h2 {
   background: none !important;
-  color: var(--doa-blue) !important;
-  border-bottom: 4px solid var(--doa-blue) !important;
+  color: var(--doa-fg) !important;
+  font-weight: bold !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-wrap: balance !important;
+}
+.quarkdown-slides :is(section, .pdf-page):has(h1) {
+  background: none !important;
 }
 
-/* 表紙と終わりの h1 は青の帯 */
-.quarkdown-slides.quarkdown-slides.quarkdown-slides h1 {
-  background: var(--doa-blue) !important;
-  color: #fff !important;
+/* 表紙と終わり (h1 のスライド) は見せる画面。主の色の淡い光を中身の裏に敷く。ぼかさず、動かさない */
+.quarkdown-slides .slides > section:has(> h1) {
+  background: radial-gradient(closest-side, var(--doa-glow), transparent) center / 100% 100% no-repeat !important;
+}
+.quarkdown-slides .slides > section:has(> h1) p {
+  color: var(--doa-muted) !important;
 }
 
-/* 強調は青 */
+/* 強調は色を変えず太字だけ (主の色の太字は「選んでいる」の印なので使わない) */
 .quarkdown-slides strong {
-  color: var(--doa-blue) !important;
+  color: inherit !important;
 }
 
-/* 表の見出しと合計行 */
+/* 本文は文節で折り返す */
+.quarkdown-slides {
+  word-break: auto-phrase !important;
+  line-break: strict !important;
+}
+.quarkdown-slides :is(p, li) {
+  text-wrap: pretty !important;
+}
+
+/* 箇条書きの印と、→ で始まるまとめは控えた字 */
+.quarkdown-slides li::marker {
+  color: var(--doa-muted) !important;
+}
+
+/* 表は囲まない。行の間に薄い線だけ、見出しは控えた字 */
+.quarkdown-slides table,
+.quarkdown-slides :is(th, td) {
+  border: none !important;
+}
+.quarkdown-slides tr + tr :is(th, td),
+.quarkdown-slides tbody tr :is(th, td) {
+  border-top: 1px solid var(--doa-line) !important;
+}
 .quarkdown-slides th {
-  border-bottom: 2px solid var(--doa-blue) !important;
+  color: var(--doa-muted) !important;
+  font-weight: normal !important;
 }
-
 </style><h1 class="page-break" id="乗用車を貨物にして税金を半分にした話">乗用車を貨物にして税金を半分にした話</h1><p>丸山 竜輝 (Doa)</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物登録とは">貨物登録とは</h2><ul><li>車検証の「用途」を <strong>乗用 → 貨物</strong> に変える手続き (構造等変更)</li><li>税金の区分が変わって安くなる</li><li>レガシィ (ステーションワゴン) とデリカ D:5 で、自分で通した</li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="いくら変わるか-レガシィ1-年あたり">いくら変わるか (レガシィ、1 年あたり)</h2><table><thead><tr><th></th><th align="right">乗用</th><th align="right">貨物</th></tr></thead><tbody><tr><td>自動車税</td><td align="right">51,750</td><td align="right">8,800</td></tr><tr><td>重量税</td><td align="right">22,800</td><td align="right">8,200</td></tr><tr><td>自賠責</td><td align="right">9,280</td><td align="right">17,930</td></tr><tr><td><strong>合計</strong></td><td align="right"><strong>83,830</strong></td><td align="right"><strong>34,930</strong></td></tr></tbody></table><p><strong>年 48,900 円安くなる</strong> (2026 年 10 月時点)</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="代わりに増えるもの">代わりに増えるもの</h2><ul><li>車検が <strong>毎年</strong> になる (検査手数料が年に 1 回増える)</li><li>高速は <strong>中型車</strong> の料金 (普通車の 1.2 倍)</li><li>中型車は <strong>休日割引の対象外</strong></li><li>年に 8,000 km 以上 高速に乗るなら、元が取れないこともある</li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="仕様書を読む">仕様書を読む</h2><p>基準は 1 か所に書かれていない。層になっている。</p><ol><li><strong>道路運送車両法</strong>: 大まかなことだけ</li><li><strong>国の通達</strong>: 「貨物」の定義 (依命通達)</li><li><strong>NALTEC の審査事務規程</strong>: 実際の判定のしかた</li></ol><p>上の層だけ読んでも、検査には通らない</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="貨物の要件-要約">貨物の要件 (要約)</h2><ul><li>荷室の床面積が <strong>1 m² 以上</strong></li><li>荷室の床面積 &gt; 後ろの座席の床面積</li><li>積める重さ &gt; 後ろの座席の乗員の重さ</li><li>荷物の出し入れ口が <strong>800 × 800 mm 以上</strong></li><li>乗員と荷室の間に <strong>仕切り</strong> がある</li></ul><p>→ テストケースにして、1 つずつ通す</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="実装">実装</h2><ul><li>2 列目の座席を倒して <strong>固定</strong> (チェーンでストライカーに留める)</li><li>仕切りは棚用の金網を曲げて差し込む</li><li>床は平らでなくてよい (通達に「積載に支障がない限り含める」)</li><li>開口部は「荷室の高さ」ではなく「入口の高さ」を測る</li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="最大積載量の最適化">最大積載量の最適化</h2><ul><li>積載量は 50 kg 単位で、取れる最大を取るよう言われる</li><li>でも <strong>車両総重量が 2 t を超えると重量税が上がる</strong></li><li>スペアタイヤ、ラゲッジボード、内装を外して重さを調整する</li></ul><p>→ 制約付きの最適化問題</p><div class="page-break" data-hidden=""></div><h2 class="page-break" id="自動化した">自動化した</h2><ul><li>毎回 Excel で計算するのが面倒になった</li><li>重量分布の計算を Web の道具にした</li><li>仕入れから販売までの工程を台帳にした: <strong>トドロク</strong><ul><li>持ち物、現金が要る窓口、かかった費用を 1 か所に残す</li></ul></li></ul><div class="page-break" data-hidden=""></div><h2 class="page-break" id="学んだこと">学んだこと</h2><ul><li>法律は <strong>仕様書</strong>、検査は <strong>レビュー</strong></li><li>根拠 (条文・通達) を示せば、話が通る</li><li>2025 年 4 月から、事前の書類審査が要らなくなった (仕様は変わる)</li><li>手順を書いておけば、次の人が楽になる</li></ul><div class="page-break" data-hidden=""></div><h1 class="page-break" id="ありがとうございました">ありがとうございました</h1><p>ブログ: 「ステーションワゴンを貨物登録して税金を安くしてみた」</p></div>
     </div>
   </body>
