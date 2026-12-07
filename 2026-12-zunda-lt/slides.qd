@@ -3,7 +3,7 @@
 .doctype {slides}
 .doclang {Japanese}
 .theme {paperwhite} layout:{focus}
-.font {GoogleFonts:BIZ UDPGothic} code:{GoogleFonts:M PLUS 1 Code}
+.font {GoogleFonts:BIZ UDPGothic} code:{GoogleFonts:M PLUS 1 Code} size:{30px}
 .slides transition:{fade}
 
 # 乗用車を貨物にして税金を半分にした話
@@ -46,13 +46,11 @@
 
 基準は 1 か所に書かれていない。層になっている。
 
-```
-道路運送車両法        … 大まかなことだけ
-  └ 省令・通達        … 「貨物」の定義 (依命通達)
-      └ NALTEC の審査事務規程 … 実際の判定のしかた
-```
+1. **道路運送車両法**: 大まかなことだけ
+2. **国の通達**: 「貨物」の定義 (依命通達)
+3. **NALTEC の審査事務規程**: 実際の判定のしかた
 
-- 上の層だけ読んでも、検査には通らない
+上の層だけ読んでも、検査には通らない
 
 <<<
 
