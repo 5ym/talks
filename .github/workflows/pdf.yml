@@ -1,21 +1,15 @@
 name: qd to pdf
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency: pdf
-
 jobs:
   pdf:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # スライドは .doctype {slides} を各文書に書くので、A4 の既定の設定は足さない
-      - uses: 5ym/seisho@v2
-        with:
-          default-setup: "false"
+      # .doctype {slides} の文書は、発表用の HTML (pdf/<名前>.slides/) と配る用の A4 の PDF になる
+      - uses: 5ym/seisho@v2.1.0
