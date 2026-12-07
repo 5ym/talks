@@ -3,8 +3,8 @@
 LT や発表のスライド。1 回の発表につき 1 つのフォルダに置く。
 
 スライドは [Quarkdown](https://github.com/iamgio/quarkdown) の `.doctype {slides}` で書く。
-main に push すると [seisho](https://github.com/5ym/seisho) が PDF にして `pdf/` に置く
-(スライドなので seisho の既定の設定 (A4 の文書向け) は使わない)。
+main に push すると [seisho](https://github.com/5ym/seisho) が、発表用の HTML (`pdf/<フォルダ>/<名前>.slides/index.html`) と配る用の A4 の PDF (`pdf/<フォルダ>/<名前>.pdf`) を作る。
+デザインは直下の `_seisho-slides.css` (Doa の色) で、全部のスライドに効く。
 
 | フォルダ | 内容 |
 |---|---|
